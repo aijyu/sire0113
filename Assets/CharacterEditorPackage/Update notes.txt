@@ -1,0 +1,133 @@
+1.1:
+ - Added script for one way colliders.
+   This requires the character's Collision Layermask to uncheck the "Ignore Raycast" layer.
+   This is the layer that is used to make the platform intangible while the character passes through it.
+   Prefabs in this project have been edited to make sure this layer is unchecked.
+
+ - Added DropDown module to work with one way colliders
+   Allows characters to jump down through a one way collider by pressing down and jump
+
+ - Added Swimming module and water object
+
+ - Update ClassicCharacter and DemoScene2 to demonstrate new abilities
+
+ - Fix maximum air speed being constrained to range 0-1
+
+ - Added longer demo scene (RunnerSceneDemo)
+
+ - Edits to jump functions to make them more sensible, add LaunchCharacter function for movement changes that are not jumping
+
+ - Add support for Unity-animated colliders by way of "AnimatedMover.cs"
+
+ - Moved collider in DemoScene to prevent clipping
+
+1.2:
+
+ - Ladder object and LadderClimb module. Moving ladders work as well.
+
+ - (Optional) allow characters on ladders to go both ways through OneWayPlatforms
+
+ - Update Swim module to work with colliders that move underwater (don't stick, but start swimming)
+
+ - Update OneWayPlatform to keep better track of ignored objects in case of reset.
+
+ - Update ClassicCharacter and DemoScene2 to demonstrate new abilities and game objects
+
+ - Add the AnimatedMover script that was forgotten in the previous update
+
+ - Some deadzone tweaks for animations
+ 
+ 1.3:
+
+ - Added new abilities; WallStick, WallClimb, NetClimb and Jetpack. Jumping from ladders now possible (optional). NetClimb will completely replace LadderClimb in the future, as a Ladder object can be created as a Net object with width 0.
+
+ - WallStick is activated by moving into a wall and holding the analogue stick/arrow keys in the direction of the wall
+
+ - WallClimb is activated by moving into a wall. Using the analogue stick a character can move up and down
+
+ - Added a new character (HeroCubeCharacter) and a new scene (2.5DDemoScene) to showcase 2.5D capabilities, as well as the WallStick and Jetpack module
+
+ - Added system for locking/unlocking abilities on level start or when entering a trigger, allows for pickups like the jetpack. Showcased in 2.5DDemoScene
+
+ - Add scripts for moving/teleporting a character along the Z axis to add more 2.5D gameplay opportunities. Showcased in 2.5DDemoScene
+
+ - Add scripts for rotating the world so that the character can turn corners. Showcased in 2.5DDemoScene
+
+ - Edited ClassicCharacter and DemoScene2 to showcase the new Net objects and NetClimb module
+
+ - Add a way to lock the movement of the character while another script is moving it (for example during a world rotation). Can be activated/deactivated via the CharacterControllerBase's LockMovement() method
+
+ - Edited SpriteAnimator to make more intuitive sense. Replace rotation on Y with scaling on X, as 3D animations will flip more accurately this way
+
+ - Clean up CapsuleTransform and deprecate CapsuleManipulator. Allow for easier position manipulation
+
+ - Fixed SpriteAnimator and FixedUpdateRenderInterpolator causing weird visual glitches when large movements (teleportation) occurred.
+
+ - Updated the ReadMe file to reflect current status
+
+1.1:
+- 片方向コライダー用のスクリプトを追加しました。
+キャラクターの衝突レイヤーマスクで「レイキャストを無視」レイヤーのチェックを外す必要があります。
+このレイヤーは、キャラクターがプラットフォームを通過する際にプラットフォームを無形化するために使用されます。
+このプロジェクトのプレハブは、このレイヤーのチェックが外されるように編集されています。
+
+- DropDownモジュールを追加し、片方向コライダーに対応させました。
+キャラクターが下ボタンを押しながらジャンプすることで、片方向コライダーを飛び越えて飛び降りるようになりました。
+
+- Swimmingモジュールと水オブジェクトを追加しました。
+
+- ClassicCharacterとDemoScene2を更新し、新しい能力をデモンストレーションできるようにしました。
+
+- 最大空気速度が0～1の範囲に制限されていた問題を修正しました。
+
+- デモシーンを長くしました（RunnerSceneDemo）。
+
+- ジャンプ関数をより分かりやすく編集し、ジャンプ以外の動作変化に対応するLaunchCharacter関数を追加しました。
+
+- 「AnimatedMover.cs」を使用して、Unityアニメーションコライダーをサポートしました。
+
+- DemoSceneのコライダーを移動し、クリッピングを防止しました。
+
+1.2:
+
+- LaderオブジェクトとLadderClimbモジュールを追加しました。移動可能なはしごも動作します。
+
+- (オプション) はしご上のキャラクターが OneWayPlatforms を介して双方向に移動できるようにします。
+
+- Swim モジュールを更新し、水中を移動するコライダー (くっつかずに泳ぎ始めます) に対応しました。
+
+- OneWayPlatform を更新し、リセット時に無視されたオブジェクトをより正確に追跡できるようにしました。
+
+- ClassicCharacter と DemoScene2 を更新し、新しいアビリティとゲームオブジェクトのデモを行いました。
+
+- 前回のアップデートで実装が忘れられていた AnimatedMover スクリプトを追加しました。
+
+- アニメーションのデッドゾーンを調整しました。
+
+1.3:
+
+- 新しいアビリティ (WallStick、WallClimb、NetClimb、Jetpack) を追加しました。はしごからのジャンプが可能になりました (オプション)。Ladder オブジェクトは幅 0 の Net オブジェクトとして作成できるため、将来的には NetClimb が LadderClimb を完全に置き換えます。
+
+- WallStick は、壁に向かって移動し、アナログスティック/矢印キーを壁の方向に押し続けることで起動します。
+
+- WallClimb は、壁に向かって移動することで起動します。アナログスティックを使ってキャラクターを上下に移動できます。
+
+- 2.5D機能、WallStick、Jetpackモジュールを紹介するために、新しいキャラクター（HeroCubeCharacter）と新しいシーン（2.5DDemoScene）を追加しました。
+
+- レベル開始時またはトリガー入力時にアビリティをロック/アンロックするシステムを追加しました。これにより、ジェットパックなどのアイテムを拾うことができます。2.5DDemoSceneで紹介されています。
+
+- キャラクターをZ軸に沿って移動/テレポートするスクリプトを追加し、2.5Dゲームプレイの可能性を広げました。2.5DDemoSceneで紹介されています。
+
+- キャラクターが角を曲がれるようにワールドを回転させるスクリプトを追加しました。2.5DDemoSceneで紹介されています。
+
+- 新しいNetオブジェクトとNetClimbモジュールを紹介するために、ClassicCharacterとDemoScene2を編集しました。
+
+- 別のスクリプトでキャラクターを移動させている間（例えばワールドの回転中）、キャラクターの動きをロックする方法を追加しました。 CharacterControllerBase の LockMovement() メソッドで有効化/無効化できます。
+
+- SpriteAnimator をより直感的に理解しやすいように編集しました。Y 軸の回転を X 軸のスケーリングに置き換えました。これにより、3D アニメーションの反転がより正確になります。
+
+- CapsuleTransform を整理し、CapsuleManipulator を非推奨にしました。位置操作が容易になります。
+
+- SpriteAnimator と FixedUpdateRenderInterpolator が、大きな動き（テレポート）が発生した際に奇妙な視覚的な不具合を引き起こしていた問題を修正しました。
+
+- ReadMe ファイルを更新し、現在の状況を反映させました。
